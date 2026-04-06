@@ -1,12 +1,26 @@
 import Image from 'next/image';
-import { Zap, Users, Globe, Award, Target, Heart } from 'lucide-react';
+import { Zap, Globe, Award, Target, Heart, Users } from 'lucide-react';
+import { posts, categories, getAllTags } from '@/data/content';
 
-const stats = [
-  { value: '500+', label: 'Articles Published' },
-  { value: '50K+', label: 'Monthly Readers' },
-  { value: '100+', label: 'Tech Topics' },
-  { value: '5+', label: 'Years Experience' },
-];
+function getStats() {
+  const articleCount = posts.length;
+  const topicCount = categories.length;
+  const tagCount = getAllTags().length;
+  
+  // Calculate years since first post
+  const firstPost = posts.reduce((earliest, post) => {
+    const postDate = new Date(post.publishedAt);
+    return postDate < earliest ? postDate : earliest;
+  }, new Date());
+  const yearsActive = Math.max(1, Math.floor((new Date().getTime() - firstPost.getTime()) / (365 * 24 * 60 * 60 * 1000)));
+  
+  return [
+    { value: `${articleCount}`, label: 'Articles Published' },
+    { value: `${topicCount}`, label: 'Categories' },
+    { value: `${tagCount}`, label: 'Topic Tags' },
+    { value: `${yearsActive}+`, label: 'Years Active' },
+  ];
+}
 
 const values = [
   {
@@ -50,7 +64,7 @@ export default function AboutPage() {
 
         {/* Stats */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16">
-          {stats.map((stat, index) => (
+          {getStats().map((stat, index) => (
             <div key={index} className="glass rounded-2xl p-6 text-center card-hover">
               <div className="text-3xl sm:text-4xl font-display font-bold gradient-text mb-2">
                 {stat.value}

@@ -124,14 +124,7 @@ export default function ArticlePage({ params }: ArticlePageProps) {
 
               {/* Content */}
               <div
-                className="prose prose-invert prose-lg max-w-none
-                  prose-headings:font-display prose-headings:text-white
-                  prose-p:text-gray-300 prose-p:leading-relaxed
-                  prose-a:text-cyber-blue prose-a:no-underline hover:prose-a:underline
-                  prose-strong:text-white
-                  prose-code:text-cyber-blue prose-code:bg-white/5 prose-code:px-2 prose-code:py-1 prose-code:rounded
-                  prose-pre:bg-white/5 prose-pre:border prose-pre:border-white/10
-                  prose-blockquote:border-l-cyber-blue prose-blockquote:bg-white/5 prose-blockquote:py-2 prose-blockquote:px-4 prose-blockquote:rounded-r-lg"
+                className="text-gray-300"
                 dangerouslySetInnerHTML={{ __html: activePost.content }}
               />
 

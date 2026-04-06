@@ -55,18 +55,30 @@ function buildArticle({
   closing: string;
 }) {
   return `
-    <div class="prose-lg">
-      <h2>Introduction</h2>
-      <p>${intro}</p>
-      ${context ? `<p>${context}</p>` : ''}
+    <div class="space-y-8">
+      <section>
+        <h2 class="text-2xl font-display font-bold text-white mb-4">Introduction</h2>
+        <p class="text-gray-300 leading-relaxed">${intro}</p>
+        ${context ? `<p class="text-gray-300 leading-relaxed mt-4">${context}</p>` : ''}
+      </section>
       
-      <h2>The Core Challenge</h2>
-      <p>${tension}</p>
-      ${realWorldExample ? `<div class="my-6 rounded-xl border-l-4 border-cyan-400 bg-white/5 p-6"><p class="text-sm font-semibold uppercase tracking-wider text-cyan-300 mb-3">Real-World Example</p><p>${realWorldExample}</p></div>` : ''}
+      <section>
+        <h2 class="text-2xl font-display font-bold text-white mb-4">The Core Challenge</h2>
+        <p class="text-gray-300 leading-relaxed">${tension}</p>
+      </section>
       
-      <blockquote>${quote}</blockquote>
+      ${realWorldExample ? `
+      <section class="my-8 rounded-xl border-l-4 border-cyan-400 bg-white/5 p-6">
+        <p class="text-sm font-semibold uppercase tracking-wider text-cyan-300 mb-3">Real-World Example</p>
+        <p class="text-gray-300 leading-relaxed">${realWorldExample}</p>
+      </section>
+      ` : ''}
       
-      <div class="my-8 rounded-2xl border border-cyan-400/20 bg-white/5 p-6">
+      <blockquote class="border-l-4 border-purple-400 bg-white/5 pl-6 py-4 italic text-gray-300 text-lg">
+        "${quote}"
+      </blockquote>
+      
+      <section class="my-8 rounded-2xl border border-cyan-400/20 bg-white/5 p-6">
         <p class="text-xs font-semibold uppercase tracking-[0.25em] text-cyan-300">Visual Illustration</p>
         <h3 class="mt-2 text-xl font-semibold text-white">${visualTitle}</h3>
         <div class="mt-4 grid gap-3 md:grid-cols-3">
@@ -77,29 +89,42 @@ function buildArticle({
             )
             .join('')}
         </div>
-      </div>
+      </section>
       
-      ${deepDive ? `<h2>Deep Dive: Technical Considerations</h2><p>${deepDive}</p>` : ''}
-      
-      <h2>What Actually Matters</h2>
-      <ul>
-        ${lessons.map((lesson) => `<li>${lesson}</li>`).join('')}
-      </ul>
-      
-      ${implementation ? `
-        <h2>Implementation Strategies</h2>
-        <ul>
-          ${implementation.map((item) => `<li>${item}</li>`).join('')}
-        </ul>
+      ${deepDive ? `
+      <section>
+        <h2 class="text-2xl font-display font-bold text-white mb-4">Deep Dive: Technical Considerations</h2>
+        <p class="text-gray-300 leading-relaxed">${deepDive}</p>
+      </section>
       ` : ''}
       
-      <h2>What to Watch Next</h2>
-      <ol>
-        ${watchlist.map((item) => `<li>${item}</li>`).join('')}
-      </ol>
+      <section>
+        <h2 class="text-2xl font-display font-bold text-white mb-4">What Actually Matters</h2>
+        <ul class="space-y-3 list-disc list-inside text-gray-300">
+          ${lessons.map((lesson) => `<li class="leading-relaxed">${lesson}</li>`).join('')}
+        </ul>
+      </section>
       
-      <h2>Final Thoughts</h2>
-      <p>${closing}</p>
+      ${implementation ? `
+      <section>
+        <h2 class="text-2xl font-display font-bold text-white mb-4">Implementation Strategies</h2>
+        <ul class="space-y-3 list-disc list-inside text-gray-300">
+          ${implementation.map((item) => `<li class="leading-relaxed">${item}</li>`).join('')}
+        </ul>
+      </section>
+      ` : ''}
+      
+      <section>
+        <h2 class="text-2xl font-display font-bold text-white mb-4">What to Watch Next</h2>
+        <ol class="space-y-3 list-decimal list-inside text-gray-300">
+          ${watchlist.map((item) => `<li class="leading-relaxed">${item}</li>`).join('')}
+        </ol>
+      </section>
+      
+      <section>
+        <h2 class="text-2xl font-display font-bold text-white mb-4">Final Thoughts</h2>
+        <p class="text-gray-300 leading-relaxed">${closing}</p>
+      </section>
     </div>
   `;
 }
