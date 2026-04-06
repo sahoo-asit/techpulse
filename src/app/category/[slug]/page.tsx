@@ -11,9 +11,9 @@ interface CategoryPageProps {
   };
 }
 
-export const dynamicParams = false;
+export const dynamic = 'force-static';
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
   return categories.map((category) => ({
     slug: slugify(category),
   }));

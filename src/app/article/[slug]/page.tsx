@@ -12,9 +12,9 @@ interface ArticlePageProps {
   };
 }
 
-export const dynamicParams = false;
+export const dynamic = 'force-static';
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
   return posts.map((post) => ({
     slug: post.slug,
   }));
@@ -182,3 +182,4 @@ export default function ArticlePage({ params }: ArticlePageProps) {
     </article>
   );
 }
+

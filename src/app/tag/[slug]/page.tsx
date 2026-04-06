@@ -11,9 +11,9 @@ interface TagPageProps {
   };
 }
 
-export const dynamicParams = false;
+export const dynamic = 'force-static';
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
   return getAllTags().map((tag) => ({
     slug: slugify(tag),
   }));
